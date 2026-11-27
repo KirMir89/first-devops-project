@@ -1,18 +1,18 @@
 name: Basic DevOps CI
 on:
-push:
-branches: [ "main" ] 
-pull_request:
-branches: [ "main" ]
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
 
 jobs:
-build-and-test:
-runs-on: ubuntu-latest
+  build-and-test:
+    runs-on: ubuntu-latest
 
-steps:
--name: Checkout repository
-uses: actions/checkout@v4
--name: Checkout script syntax
-run: bash -n src/setup.sh
-- name: Build Docker image
-run: docker build -t first-devops-app:ci .
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Checkout script syntax
+        run: bash -n src/setup.sh
+      - name: Build Docker image
+        run: docker build -t first-devops-app:ci .
