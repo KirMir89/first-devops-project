@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+echo "Running pre-commit hook: checking shell scripts..."
+bash -n src/setup.sh
+if [ $? -ne 0 ]; then
+echo "Ошибка синтаксиса в src/setup.sh! Коммит отклонён."
+exit 1
+fi
+echo "Проверка пройдена успешно!"
